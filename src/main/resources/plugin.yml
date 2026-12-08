@@ -1,0 +1,17 @@
+name: DragonHearts
+version: '${project.version}'
+main: dev.dragonhearts.DragonHeartsPlugin
+api-version: '1.21'
+description: Heart of The Dragon, A fragment of something tainted.., Heart of the innocent, the Dragon Realm and the Dragon Gem.
+commands:
+  dragonhearts:
+    description: DragonHearts command (/dh trust works for everyone, the rest is admin only)
+    usage: /<command> <trust|untrust|give|wisp|realm|config|status|cooldown|reload|reset>
+    aliases: [dh]
+permissions:
+  dragonhearts.admin:
+    description: Use the admin side of /dragonhearts
+    default: op
+  dragonhearts.trust:
+    description: Use /dh trust, untrust and trusted
+    default: true
