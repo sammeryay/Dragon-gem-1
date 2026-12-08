@@ -3,7 +3,7 @@
 # Only these player names may use "/dragonhearts give" (the console always can).
 # Set to an empty list [] to allow anyone with the dragonhearts.admin permission.
 give-restricted-to:
-  - Lunar
+  - WhyLunar
 # Everything about health is in HEARTS. 1 heart = 2 health points, and the normal bar is 10 hearts.
 default-hearts: 10          # what /dragonhearts reset puts a player back to
 dragon-heart:
