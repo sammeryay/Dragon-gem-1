@@ -160,7 +160,8 @@ public final class ItemManager {
         if (model != null) {
             meta.setItemModel(model);
         }
-        String style = c.getString("items.dragon_gem.tooltip-style", "dragonhearts:fragment");
+        // No custom tooltip background by default (the plain vanilla one).
+        String style = c.getString("items.dragon_gem.tooltip-style", "");
         if (style != null && !style.isEmpty()) {
             NamespacedKey styleKey = NamespacedKey.fromString(style);
             if (styleKey != null) {
@@ -179,7 +180,9 @@ public final class ItemManager {
         List<Component> lore = new ArrayList<>();
 
         lore.add(mm.deserialize("<!italic><white><bold>Command the End</bold></white>"));
-        lore.add(Component.empty());
+        // A line of spaces: the tooltip is as wide as its widest line, so this stops it being slim.
+        int pad = Math.max(0, c.getInt("items.dragon_gem.tooltip-padding-spaces", 36));
+        lore.add(pad > 0 ? Component.text(" ".repeat(pad)) : Component.empty());
         lore.add(gemHeading(c, "passives", "Passives", "#F3D9FF"));
         lore.add(mm.deserialize("<!italic><gray>- End Crystal Link"));
         lore.add(mm.deserialize("<!italic><gray>- End Autocrit"));
