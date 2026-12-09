@@ -183,9 +183,26 @@ public final class GemManager {
             }
         }
 
-        // Only the holder sees this.
-        p.sendMessage(Component.text("You have activated ", NamedTextColor.WHITE)
-                .append(Component.text(GemText.name(c, slot), GemText.color(c, slot))));
+        // Only the holder sees this:
+        //   <middle icon> You have activated <icon of the ability> <ability name>
+        Component msg = Component.empty();
+        Component prefix = icon(c.getString("dragon-gem.icons.chat-prefix",
+                c.getString("dragon-gem.icons.hud-middle", "")));
+        if (prefix != null) {
+            msg = msg.append(prefix).append(Component.text(" "));
+        }
+        msg = msg.append(Component.text("You have activated ", NamedTextColor.WHITE));
+        Component abilityIcon = icon(c.getString("dragon-gem.icons.hud-" + slot.name().toLowerCase(), ""));
+        if (abilityIcon != null) {
+            msg = msg.append(abilityIcon).append(Component.text(" "));
+        }
+        msg = msg.append(Component.text(GemText.name(c, slot), GemText.color(c, slot)));
+        p.sendMessage(msg);
+    }
+
+    /** An icon from config.yml (MiniMessage), or null if none is set. */
+    private Component icon(String raw) {
+        return (raw == null || raw.isEmpty()) ? null : mm.deserialize(raw);
     }
 
     // ------------------------------------------------------------------
