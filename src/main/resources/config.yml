@@ -1,11 +1,14 @@
 # DragonHearts configuration.
 # All text uses MiniMessage: https://docs.advntr.dev/minimessage/format.html
+
 # Only these player names may use "/dragonhearts give" (the console always can).
 # Set to an empty list [] to allow anyone with the dragonhearts.admin permission.
 give-restricted-to:
-  - WhyLunar
+  - WhyLunarr
+
 # Everything about health is in HEARTS. 1 heart = 2 health points, and the normal bar is 10 hearts.
 default-hearts: 10          # what /dragonhearts reset puts a player back to
+
 dragon-heart:
   hearts: 15                # max health (and current health) the Heart of The Dragon gives
   # When a holder dies they drop a fragment, lose this many hearts for good, and keep the Heart.
@@ -13,19 +16,23 @@ dragon-heart:
   min-hearts: 1             # a holder never drops below this many hearts
   # false = the fragment drops on ANY death. true = only when another player kills them.
   fragment-requires-player-killer: false
+
 innocent-heart:
   add-hearts: 1             # hearts gained per Heart of the innocent
   max-hearts-cap: 20        # the most hearts it can take someone to
   start-interval-ticks: 24 # ticks between the first two heartbeats
   step-ticks: 2            # each heartbeat comes this many ticks sooner
   min-interval-ticks: 4    # fastest heartbeat gap
+
 fragment:
   cooldown-seconds: 3
+
 realm:
   world-name: dragon_realm
   platform-radius: 10      # keep this at 24 or below
   # true = the fragment can't be used to enter. Better to change it with /dragonhearts realm lock|unlock.
   locked: false
+
 wisp:
   size: 4.0                # diameter of the Wisp in the Dragon Realm, in blocks
   player-size: 2.5         # diameter of the spirit body when a player is the Wisp
@@ -39,17 +46,20 @@ wisp:
     - "...You carry a piece of someone's soul."
     - "The Egg remembers every heart it has taken."
     - "Come back when you know what you want from me."
+
 # How the Wisp's words appear above the hotbar (purple to light purple, one letter at a time).
 speech:
   ticks-per-letter: 2      # 2 = 10 letters a second, 0 = all at once
   hold-ticks: 80           # how long the finished text stays up
   chunk-hold-ticks: 30     # pause between lines of a long message
   max-line-length: 60      # long messages are split into lines of at most this many characters
+
 # Optional: send the resource pack to players on join.
 resource-pack:
   url: ""
   sha1: ""
   force: false
+
 items:
   dragon_heart:
     material: HEART_OF_THE_SEA
@@ -82,12 +92,15 @@ items:
     glint: true
     unstackable: false
     tooltip-style: "dragonhearts:innocent_heart"
+
   dragon_gem:
     material: ECHO_SHARD            # what it looks like without the resource pack
     item-model: "dragonhearts:dragon_gem"
-    tooltip-style: "dragonhearts:fragment"
+    tooltip-style: ""               # empty = normal tooltip background (no gradient)
+    tooltip-padding-spaces: 36      # makes the tooltip wider; raise it for wider, lower it for slimmer
     # "Dragon" purple + bold, "Gem" purple gradient (not bold, so it reads thinner)
     name: "<!italic><#AA00AA><bold>Dragon</bold></#AA00AA> <gradient:#AA00AA:#FF55FF>Gem</gradient>"
+
 messages:
   dragon-heart-use: "<light_purple>The Heart becomes a part of you."
   dragon-heart-already: "<gray>The Heart is already a part of you."
@@ -101,6 +114,7 @@ messages:
   realm-locked: "<dark_purple>The Dragon Realm is sealed."
   gem-soulbound: "<dark_purple>The Dragon Gem is bound to your soul."
   no-permission: "<red>You can't do that."
+
 # ----------------------------------------------------------------------
 # Dragon Gem   (/dh give dragon_gem [player])
 #   Left   - gem in main hand, double left click in the air
@@ -114,6 +128,7 @@ dragon-gem:
   ignore-armor: true            # true = "5 hearts" really is 5 hearts; false = armor reduces it
   affect-mobs: false            # abilities also hit mobs
   roar-heard-by-everyone: true  # true = like /playsound ... player @a (the whole server hears it)
+
   abilities:
     breath:                     # LEFT
       name: "Void Breath"
@@ -143,11 +158,13 @@ dragon-gem:
       weakness-level: 1
       effect-seconds: 12
       particles: true
+
   particles:
     density: 1.0                # more or fewer particles
     size: 1.0                   # bigger or smaller particles
     primary-color: "#8A2BE2"    # purple
     secondary-color: "#0A0010"  # black
+
   passives:
     crystal-link:               # end crystals beam to the holder, heal them and mend armor
       enabled: true
@@ -158,14 +175,15 @@ dragon-gem:
     end-autocrit:
       enabled: true
       end-only: true            # false = autocrit in every dimension
+
   hud:                          # the Ready! / Active / time action bar
     enabled: true
     update-ticks: 4
-  # Icons use MiniMessage, so a custom font glyph works: "<font:namespace:key>\uE000</font>"
+
+  # Icons are font glyphs from the resource pack (they only show for players who have the pack).
+  # Left = purple cluster, middle = dark crystal, right = ring with the pink slash.
+  # They show on the action bar and in the chat message:
+  #   <chat-prefix> You have activated <icon of that ability> <ability name>
   icons:
-    hud-left: "<gray>[L]</gray>"
-    hud-middle: "<gray>[M]</gray>"
-    hud-right: "<gray>[R]</gray>"
-    passives: ""
-    ability: ""
-    powers: ""
+    hud-left: "<font:dragonhearts:icons>\uE000</font>"
+    hud-middle: "<font:dragonhearts:icons>\
